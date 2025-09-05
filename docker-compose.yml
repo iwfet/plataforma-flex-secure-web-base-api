@@ -1,0 +1,69 @@
+version: '3.8'
+
+networks:
+  base-nest-network:
+    driver: bridge
+
+volumes:
+  base_nest_db_data:
+  base_nest_redis_data:
+
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: backend-base-nest-api-db
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5432:5432"
+    volumes:
+      - base_nest_db_data:/var/lib/postgresql/data
+    networks:
+      - base-nest-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: backend-base-nest-api-redis
+    restart: always
+    ports:
+      - "6379:6379" # Mapeia a porta do Redis
+    volumes:
+      - base_nest_redis_data:/data
+    networks:
+      - base-nest-network
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: backend-base-nest-api-app
+    restart: always
+    env_file:
+      - .env
+    ports:
+        - "5000:5000"
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    networks:
+      base-nest-network: { }
+    depends_on:
+      - db
+      - redis
+    environment:
+      NODE_ENV: development
+      DB_HOST: backend-base-nest-api-db
+      REDIS_HOST: backend-base-nest-api-redis
+#    command: >
+#      sh -c "
+#        echo 'Aguardando o banco de dados iniciar...' &&
+#        sleep 5 &&
+#        echo 'Executando o script de seed...' &&
+#        pnpm db:seed &&
+#        echo 'Iniciando aplicação em modo de desenvolvimento...' &&
+#        pnpm start:dev
+#      "

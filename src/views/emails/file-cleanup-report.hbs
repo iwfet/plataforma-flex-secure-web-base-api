@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        .header {
+            background-color: #27ae60;
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .content {
+            padding: 30px;
+            line-height: 1.6;
+        }
+        .content h2 {
+            color: #2c3e50;
+        }
+        .file-list {
+            list-style: none;
+            padding: 0;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #bdc3c7;
+        }
+        .file-list li {
+            padding: 10px 15px;
+            border-bottom: 1px solid #bdc3c7;
+        }
+        .file-list li:last-child {
+            border-bottom: none;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>✅ Relatório de Limpeza</h1>
+    </div>
+    <div class="content">
+        <h2>Arquivos Expirados Removidos</h2>
+        <p>Olá! A rotina de limpeza de arquivos foi executada com sucesso em <strong>{{ date }}</strong>.</p>
+        <p>Foram removidos <strong>{{ files_count }}</strong> arquivos expirados da base de dados:</p>
+
+        <ul class="file-list">
+            {{#each file_names}}
+                <li>{{this}}</li>
+            {{/each}}
+        </ul>
+    </div>
+    <div class="footer">
+        <p>Esta é uma mensagem automática. Por favor, não responda.</p>
+    </div>
+</div>
+</body>
+</html>

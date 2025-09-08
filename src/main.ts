@@ -33,11 +33,13 @@ async function startserver() {
         type: VersioningType.URI,
         defaultVersion: '1',
     });
+
+    const corsOrigins = config.get<string>('FRONTEND_URL');
+    const allowedOrigins = corsOrigins ? corsOrigins.split(',') : [];
+
+
     app.enableCors({
-        origin: [
-            'http://localhost:8080',
-            'https://vipdogpet.com.br'
-        ],
+        origin: allowedOrigins,
         credentials: true,
         methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
         allowedHeaders: 'Content-Type, Accept, Authorization, X-Device-Id'

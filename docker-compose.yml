@@ -58,12 +58,3 @@ services:
       NODE_ENV: development
       DB_HOST: backend-base-nest-api-db
       REDIS_HOST: backend-base-nest-api-redis
-#    command: >
-#      sh -c "
-#        echo 'Aguardando o banco de dados iniciar...' &&
-#        sleep 5 &&
-#        echo 'Executando o script de seed...' &&
-#        pnpm db:seed &&
-#        echo 'Iniciando aplicação em modo de desenvolvimento...' &&
-#        pnpm start:dev
-#      "

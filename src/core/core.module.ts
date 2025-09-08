@@ -16,3 +16,4 @@ import {ScheduleModule} from '@nestjs/schedule';
 })
 export class CoreModule {
 }
+
